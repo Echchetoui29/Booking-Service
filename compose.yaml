@@ -1,0 +1,70 @@
+version: "3.8"
+
+services:
+  # Zookeeper (requis pour Kafka)
+  zookeeper:
+    image: confluentinc/cp-zookeeper:latest
+    container_name: zookeeper
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+
+  # Kafka (Le bus d'événements)
+  kafka:
+    image: confluentinc/cp-kafka:7.5.0
+    container_name: kafka
+    depends_on:
+      - zookeeper
+    ports:
+      - "9092:9092"
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:29092,PLAINTEXT_HOST://localhost:9092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+
+  # PostgreSQL (Event Store pour le côté Write)
+  postgres-write:
+    image: postgres:15-alpine
+    container_name: postgres-write
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: wallet_write
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-write-data:/var/lib/postgresql/data  # ✅ Ajouté : persistance des données
+
+  # MongoDB (Read Model pour le côté Query)
+  mongodb-read:
+    image: mongo:latest
+    container_name: mongodb-read
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb-read-data:/data/db  # ✅ Ajouté : persistance des données
+
+  # Interface pour visualiser Kafka
+  kafka-ui:
+    image: provectuslabs/kafka-ui:latest
+    container_name: kafka-ui
+    depends_on:
+      - kafka  # ✅ Ajouté : dépendance manquante
+    ports:
+      - "8085:8080"
+    environment:
+      KAFKA_CLUSTERS_0_NAME: local
+      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:29092
+
+volumes:  # ✅ Ajouté : déclaration des volumes nommés
+  postgres-write-data:
+  mongodb-read-data:
+
+networks:
+  default:
+    name: microservices-net
