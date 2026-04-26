@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useMemo, useState } from "react";
+import Link from "next/link";
 
 type BookingPayload = {
   customerId: string;
@@ -24,7 +25,7 @@ const initialPayload: BookingPayload = {
 };
 
 export default function PortalPage() {
-  const [credentials, setCredentials] = useState({ username: "demo", password: "demo123" });
+  const [credentials, setCredentials] = useState({ username: "", password: "" });
   const [payload, setPayload] = useState<BookingPayload>(initialPayload);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
@@ -84,6 +85,9 @@ export default function PortalPage() {
           Client Portal
         </p>
         <h1 className="mt-4 text-4xl font-semibold md:text-5xl">Create a booking request</h1>
+        <p className="mt-3 text-ink/70">
+          Register first in <Link className="underline" href="/register">Register</Link> then authenticate from <Link className="underline" href="/login">Login</Link>.
+        </p>
       </section>
 
       <section className="grid gap-6 md:grid-cols-[1.05fr_0.95fr]">

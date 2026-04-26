@@ -1,4 +1,5 @@
 import Link from "next/link";
+import AuthModalRings from "@/components/AuthModalRings";
 
 const services = [
   "Plumbing",
@@ -39,18 +40,7 @@ export default function Home() {
           </div>
 
           <div className="stagger-up flex items-center justify-center">
-            <div className="auth-rings">
-              <div className="auth-circle circle-login">
-                <h3>Login</h3>
-                <p>Already registered?</p>
-                <button className="ring-action">Sign In</button>
-              </div>
-              <div className="auth-circle circle-register">
-                <h3>Register</h3>
-                <p>Create your account</p>
-                <button className="ring-action">Join Now</button>
-              </div>
-            </div>
+            <AuthModalRings />
           </div>
         </section>
 
