@@ -1,26 +1,248 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --shell: #f6f3ee;
+  --ink: #1f2421;
+  --accent: #d0532f;
+  --panel: rgba(255, 255, 255, 0.7);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-shell: var(--shell);
+  --color-ink: var(--ink);
+  --color-accent: var(--accent);
+  --color-panel: var(--panel);
+  --font-sans: var(--font-bricolage);
+  --font-mono: var(--font-space-mono);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--shell);
+  color: var(--ink);
+}
+
+.logo-orb {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 30% 30%, #f3d1c7 0%, #d0532f 56%, #642916 100%);
+  box-shadow: 0 0 0 2px rgba(208, 83, 47, 0.2);
+}
+
+.nav-link {
+  border-radius: 999px;
+  padding: 0.45rem 0.85rem;
+  font-size: 0.9rem;
+  color: rgba(31, 36, 33, 0.75);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.nav-link:hover {
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.panel {
+  border: 1px solid rgba(31, 36, 33, 0.15);
+  border-radius: 24px;
+  background: var(--panel);
+  box-shadow: 0 14px 45px rgba(23, 28, 24, 0.08);
+  backdrop-filter: blur(6px);
+  padding: 1.25rem;
+}
+
+.field-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.field {
+  border: 1px solid rgba(31, 36, 33, 0.25);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.92);
+  padding: 0.7rem 0.85rem;
+  outline: none;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.field:focus {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.cta {
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(130deg, #1f2421, #364339);
+  color: #f8f6f1;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 0.85rem 1.2rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.cta:hover:enabled {
+  transform: translateY(-2px);
+}
+
+.cta:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.pill-link {
+  border-radius: 999px;
+  border: 1px solid rgba(31, 36, 33, 0.18);
+  background: rgba(255, 255, 255, 0.7);
+  padding: 0.8rem 1.1rem;
+  font-weight: 600;
+  font-size: 0.92rem;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.pill-link:hover {
+  background: rgba(255, 255, 255, 0.92);
+  transform: translateY(-1px);
+}
+
+.auth-rings {
+  position: relative;
+  width: 320px;
+  height: 320px;
+}
+
+.auth-circle {
+  position: absolute;
+  border-radius: 999px;
+  width: 190px;
+  height: 190px;
+  border: 1px solid rgba(31, 36, 33, 0.18);
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: 0 20px 48px rgba(31, 36, 33, 0.12);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.25rem;
+  text-align: center;
+  padding: 1rem;
+}
+
+.auth-circle h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.auth-circle p {
+  font-size: 0.85rem;
+  color: rgba(31, 36, 33, 0.68);
+}
+
+.circle-login {
+  left: 0;
+  top: 45px;
+  animation: floaty 7s ease-in-out infinite;
+}
+
+.circle-register {
+  right: 0;
+  bottom: 30px;
+  animation: floaty 8s ease-in-out infinite reverse;
+}
+
+.ring-action {
+  margin-top: 0.35rem;
+  border-radius: 999px;
+  border: 1px solid rgba(31, 36, 33, 0.18);
+  background: white;
+  padding: 0.36rem 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.service-card {
+  border: 1px solid rgba(31, 36, 33, 0.14);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.6);
+  padding: 0.95rem;
+}
+
+.aurora {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(72px);
+  pointer-events: none;
+}
+
+.aurora-one {
+  width: 420px;
+  height: 420px;
+  top: -120px;
+  right: -80px;
+  background: rgba(208, 83, 47, 0.26);
+  animation: drift 11s ease-in-out infinite;
+}
+
+.aurora-two {
+  width: 320px;
+  height: 320px;
+  bottom: -90px;
+  left: -100px;
+  background: rgba(77, 106, 88, 0.32);
+  animation: drift 12.5s ease-in-out infinite reverse;
+}
+
+.stagger-up {
+  animation: rise 0.55s ease both;
+}
+
+@keyframes drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(12px, 16px, 0) scale(1.05);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes rise {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floaty {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 640px) {
+  .auth-rings {
+    width: 280px;
+    height: 280px;
+  }
+
+  .auth-circle {
+    width: 165px;
+    height: 165px;
+  }
 }

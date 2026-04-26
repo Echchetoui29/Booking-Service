@@ -73,9 +73,26 @@ services:
       NEXT_PUBLIC_API_BASE_URL: http://localhost:8081
     restart: unless-stopped
 
+  # Frontend Next.js (development with hot reload, no rebuild required)
+  frontend-dev:
+    image: node:20-alpine
+    container_name: frontend-next-dev
+    working_dir: /app
+    command: sh -lc "if [ ! -x node_modules/.bin/next ]; then npm ci; fi; npm run dev -- --hostname 0.0.0.0 --port 3000"
+    ports:
+      - "3000:3000"
+    environment:
+      NEXT_PUBLIC_API_BASE_URL: http://localhost:8081
+      WATCHPACK_POLLING: "true"
+    volumes:
+      - ./frontend:/app
+      - frontend-node-modules:/app/node_modules
+    restart: unless-stopped
+
 volumes:  # ✅ Ajouté : déclaration des volumes nommés
   postgres-write-data:
   mongodb-read-data:
+  frontend-node-modules:
 
 networks:
   default:
